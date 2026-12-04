@@ -12,6 +12,8 @@
   },
   "files": [
     { "kind": "folder", "path": "Sharek", "target-membership": [ "Sharek" ] },
+    { "kind": "folder", "path": "SharekUITests", "target-membership": [ "Sharek" ] },
+    { "kind": "folder", "path": "SharekUintTests", "target-membership": [ "Sharek" ] },
     {
       "kind": "group",
       "name": "Products",
