@@ -1,5 +1,5 @@
 //
-//  Colors.swift
+//  DSColors.swift
 //  Sharek
 //
 //  Created by Mohammed Alshammari on 07/12/2026.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum DesignSystem {
+enum DSColors {
     // MARK: - Background Colors
 
     static let backgroundPrimary = Color(.backgroundPrimary)
