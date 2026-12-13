@@ -12,6 +12,7 @@ enum DSColors {
 
     static let backgroundPrimary = Color(.backgroundPrimary)
     static let backgroundCard = Color(.backgroundCard)
+    static let backgroundMuted = Color(.backgroundMuted)
 
     // MARK: - Brand
 
