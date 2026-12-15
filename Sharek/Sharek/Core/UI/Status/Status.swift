@@ -8,35 +8,88 @@
 import SwiftUI
 
 struct Status: View {
-    enum StatusType: Hashable {
-        case addTask, open, onProgress, done
-    }
+    enum StatusType {
+        case addTask, open, inProgress, done
 
-    let statusType: StatusType
-
-    var body: some View {
-        getSymboal(statusType)
-    }
-
-    func getSymboal(_ status: StatusType) -> some View {
-        switch status {
-        case .addTask:
-            return Text(.firstScreenBody)
-        case .open:
-            return Text(.firstScreenBody)
-        case .onProgress:
-            return Text(.firstScreenBody)
-        case .done:
-            return Text(.firstScreenBody)
+        var accessibilityLabel: LocalizedStringResource {
+            switch self {
+            case .addTask: "Add task"
+            case .open: "Open"
+            case .inProgress: "In progress"
+            case .done: "Done"
+            }
         }
     }
 
-    var addTask: some View {
+    let statusType: StatusType
+    let width: CGFloat
+    let height: CGFloat
+
+    var body: some View {
+        symbol
+            .accessibilityLabel(statusType.accessibilityLabel)
+    }
+
+    @ViewBuilder
+    private var symbol: some View {
+        switch statusType {
+        case .addTask:
+            addTask
+        case .open:
+            open
+        case .inProgress:
+            inProgress
+        case .done:
+            done
+        }
+    }
+
+    private var addTask: some View {
+        Image(systemName: "plus.circle.dashed")
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(.statusTodoBorder)
+            .frame(width: width, height: height)
+    }
+
+    private var open: some View {
         Circle()
-            .stroke()
+            .strokeBorder(.statusTodoBorder, lineWidth: 6)
+            .frame(width: width, height: height)
+    }
+
+    private var inProgress: some View {
+        Circle()
+            .fill(
+                LinearGradient(
+                    stops: [
+                        .init(color: .statusInProgressBackground, location: 0.0),
+                        .init(color: .statusInProgressBackground, location: 0.5),
+                        .init(color: .statusInProgressAccent, location: 0.5),
+                        .init(color: .statusInProgressAccent, location: 1.0),
+                    ],
+                    startPoint: .leading,
+                    endPoint: .trailing,
+                ),
+            )
+            .frame(width: width, height: height)
+    }
+
+    private var done: some View {
+        Image(systemName: "checkmark.circle.fill")
+            .resizable()
+            .scaledToFit()
+            .symbolRenderingMode(.palette)
+            .foregroundStyle(.white, .brandPrimary)
+            .frame(width: width, height: height)
     }
 }
 
 #Preview {
-    Status(statusType: .addTask)
+    HStack {
+        Status(statusType: .addTask, width: 60, height: 60)
+        Status(statusType: .open, width: 60, height: 60)
+        Status(statusType: .inProgress, width: 60, height: 60)
+        Status(statusType: .done, width: 60, height: 60)
+    }
 }
