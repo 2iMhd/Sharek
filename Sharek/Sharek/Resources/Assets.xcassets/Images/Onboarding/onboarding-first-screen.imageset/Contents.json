@@ -1,0 +1,43 @@
+{
+  "images" : [
+    {
+      "filename" : "onboarding-first-screen-ltr-light.pdf",
+      "idiom" : "universal",
+      "language-direction" : "left-to-right"
+    },
+    {
+      "filename" : "onboarding-first-screen-ltr-dark.pdf",
+      "idiom" : "universal",
+      "language-direction" : "left-to-right",
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ]
+    },
+    {
+      "filename" : "onboarding-first-screen-rtl-light.pdf",
+      "idiom" : "universal",
+      "language-direction" : "right-to-left"
+    },
+    {
+      "filename" : "onboarding-first-screen-rtl-dark.pdf",
+      "idiom" : "universal",
+      "language-direction" : "right-to-left",
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ]
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
+  }
+}

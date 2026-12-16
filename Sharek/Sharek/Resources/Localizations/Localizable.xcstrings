@@ -1,6 +1,12 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Add task" : {
+
+    },
+    "Done" : {
+
+    },
     "firstScreenBody" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35,6 +41,26 @@
         }
       }
     },
+    "getStarted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البدء"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Started"
+          }
+        }
+      }
+    },
+    "In progress" : {
+
+    },
     "next" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -51,6 +77,9 @@
           }
         }
       }
+    },
+    "Open" : {
+
     },
     "secondScreenBody" : {
       "extractionState" : "manual",
