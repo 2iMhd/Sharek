@@ -2,10 +2,24 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Add task" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة مهمة"
+          }
+        }
+      }
     },
     "Done" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت"
+          }
+        }
+      }
     },
     "firstScreenBody" : {
       "extractionState" : "manual",
@@ -59,7 +73,14 @@
       }
     },
     "In progress" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التنفيذ"
+          }
+        }
+      }
     },
     "next" : {
       "extractionState" : "manual",
@@ -79,7 +100,14 @@
       }
     },
     "Open" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفتوح"
+          }
+        }
+      }
     },
     "secondScreenBody" : {
       "extractionState" : "manual",
