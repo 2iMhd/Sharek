@@ -12,7 +12,7 @@ struct OnboardingProgressBar: View {
 
     var body: some View {
         HStack {
-            ForEach(0 ..< 3) { index in
+            ForEach(0 ..< OnboardingPage.all.count) { index in
                 RoundedRectangle(cornerRadius: 18)
                     .frame(width: index == currentIndex ? 18 : 8, height: 8)
                     .foregroundStyle(index == currentIndex ? .brandPrimary : .backgroundMuted)

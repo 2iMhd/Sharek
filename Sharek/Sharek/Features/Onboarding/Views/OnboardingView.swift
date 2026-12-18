@@ -31,10 +31,10 @@ struct OnboardingView: View {
                 .frame(maxWidth: .infinity, maxHeight: 260)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 56)
-            
-            
+
             // Image here will be the progress bar as overlay
-            // the overlay heigtwill be 260 + 40
+            // the overlay height will be 260 + 40 + (Acutal height of a progress bar which is 40)
+            // So, Image height is 260 + 40 for bottom padding + acutal progress bar height
             Spacer()
                 .frame(height: 80)
 

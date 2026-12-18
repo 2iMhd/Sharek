@@ -14,12 +14,12 @@ struct OnboardingViewText: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(titleText)
-                .font(.title)
+                .font(.title2)
                 .bold()
                 .foregroundStyle(.textPrimary)
 
             Text(bodyText)
-                .font(.callout)
+                .font(.caption)
                 .foregroundStyle(.textSecondary)
         }
     }

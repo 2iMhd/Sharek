@@ -11,29 +11,30 @@ struct OnboardingScreen: View {
     @State private var currentPageIndex = 0
     private let pages = OnboardingPage.all
     private var isLastPage: Bool { currentPageIndex == pages.count - 1 }
-    
-    
 
     var body: some View {
-        VStack {
-            skipButton
+        GeometryReader { proxy in
+            ZStack {
+                VStack {
+                    skipButton
 
-            TabView(selection: $currentPageIndex) {
-                ForEach(pages) { page in
-                    OnboardingView(page: page)
-                        .tag(page.id)
+                    TabView(selection: $currentPageIndex) {
+                        ForEach(pages) { page in
+                            OnboardingView(page: page)
+                                .tag(page.id)
+                        }
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+
+                    nextButton
                 }
+                .background(.backgroundPrimary)
+
+                OnboardingProgressBar(currentIndex: currentPageIndex)
+                    .offset(y: proxy.size.height * 0.17)
+                    .offset(x: proxy.size.width * -0.39)
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            
-            nextButton
         }
-        .background(.backgroundPrimary)
-        .overlay(alignment: .leading) {
-            OnboardingProgressBar(currentIndex: currentPageIndex)
-                .padding(.top, 280)
-        }
-     
     }
 
     var skipButton: some View {
@@ -52,12 +53,12 @@ struct OnboardingScreen: View {
         }
         .padding(.horizontal)
     }
-    
+
     var nextButton: some View {
         Button {
             if isLastPage {
                 // TODO: HIGH - do somehting
-            }else {
+            } else {
                 withAnimation(.easeInOut) {
                     currentPageIndex += 1
                 }
@@ -72,7 +73,6 @@ struct OnboardingScreen: View {
         .tint(.brandPrimary)
         .padding(.horizontal, 20)
         .padding(.bottom, 12)
-
     }
 }
 
