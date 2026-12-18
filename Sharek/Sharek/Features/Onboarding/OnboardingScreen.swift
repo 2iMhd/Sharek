@@ -8,9 +8,7 @@
 import SwiftUI
 
 struct OnboardingScreen: View {
-    @State private var currentPageIndex = 0
-    private let pages = OnboardingPage.all
-    private var isLastPage: Bool { currentPageIndex == pages.count - 1 }
+    @State private var onboardingViewModel = OnboardingViewModel()
 
     var body: some View {
         GeometryReader { proxy in
@@ -18,8 +16,8 @@ struct OnboardingScreen: View {
                 VStack {
                     skipButton
 
-                    TabView(selection: $currentPageIndex) {
-                        ForEach(pages) { page in
+                    TabView(selection: $onboardingViewModel.currentPageIndex) {
+                        ForEach(onboardingViewModel.pages) { page in
                             OnboardingView(page: page)
                                 .tag(page.id)
                         }
@@ -30,7 +28,7 @@ struct OnboardingScreen: View {
                 }
                 .background(.backgroundPrimary)
 
-                OnboardingProgressBar(currentIndex: currentPageIndex)
+                OnboardingProgressBar(totalPages: onboardingViewModel.pagesCount, currentIndex: onboardingViewModel.currentPageIndex)
                     .offset(y: proxy.size.height * 0.17)
                     .offset(x: proxy.size.width * -0.39)
             }
@@ -42,30 +40,30 @@ struct OnboardingScreen: View {
             Spacer()
 
             Button {
-                print("DEBUG: Skip button tapped")
+                // TODO: HIGH - Mark onboarding as completed and navigate to the auth screen
             } label: {
                 Text(.skip)
                     .font(.headline)
                     .foregroundStyle(.textSecondary)
             }
-            .opacity(isLastPage ? 0 : 1)
-            .disabled(isLastPage)
+            .opacity(onboardingViewModel.isLastPage ? 0 : 1)
+            .disabled(onboardingViewModel.isLastPage)
         }
         .padding(.horizontal)
     }
 
     var nextButton: some View {
         Button {
-            if isLastPage {
-                // TODO: HIGH - do somehting
+            if onboardingViewModel.isLastPage {
+                // TODO: HIGH - Mark onboarding as completed and navigate to the auth screen
             } else {
                 withAnimation(.easeInOut) {
-                    currentPageIndex += 1
+                    onboardingViewModel.goNextPage()
                 }
             }
         } label: {
-            Text(isLastPage ? .getStarted : .next)
-                .font(.title3)
+            Text(onboardingViewModel.isLastPage ? .getStarted : .next)
+                .font(.headline)
                 .bold()
                 .frame(maxWidth: .infinity, minHeight: 50)
         }

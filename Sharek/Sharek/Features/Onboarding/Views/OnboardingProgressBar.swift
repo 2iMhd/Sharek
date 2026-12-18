@@ -8,11 +8,12 @@
 import SwiftUI
 
 struct OnboardingProgressBar: View {
+    let totalPages: Int
     let currentIndex: Int
 
     var body: some View {
         HStack {
-            ForEach(0 ..< OnboardingPage.all.count) { index in
+            ForEach(0 ..<totalPages, id: \.self) { index in
                 RoundedRectangle(cornerRadius: 18)
                     .frame(width: index == currentIndex ? 18 : 8, height: 8)
                     .foregroundStyle(index == currentIndex ? .brandPrimary : .backgroundMuted)
@@ -22,5 +23,5 @@ struct OnboardingProgressBar: View {
 }
 
 #Preview {
-    OnboardingProgressBar(currentIndex: 1)
+    OnboardingProgressBar(totalPages: 3, currentIndex: 1)
 }
