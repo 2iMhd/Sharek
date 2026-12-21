@@ -24,7 +24,17 @@ struct OnboardingScreen: View {
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
 
-                    nextButton
+                    PrimaryButton(title: onboardingViewModel.isLastPage ? .getStarted : .next) {
+                        if onboardingViewModel.isLastPage {
+                            // TODO: HIGH - Mark onboarding as completed and navigate to the auth screen
+                        } else {
+                            withAnimation(.easeInOut) {
+                                onboardingViewModel.goNextPage()
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 16)
                 }
                 .background(.backgroundPrimary)
 
@@ -50,27 +60,6 @@ struct OnboardingScreen: View {
             .disabled(onboardingViewModel.isLastPage)
         }
         .padding(.horizontal)
-    }
-
-    var nextButton: some View {
-        Button {
-            if onboardingViewModel.isLastPage {
-                // TODO: HIGH - Mark onboarding as completed and navigate to the auth screen
-            } else {
-                withAnimation(.easeInOut) {
-                    onboardingViewModel.goNextPage()
-                }
-            }
-        } label: {
-            Text(onboardingViewModel.isLastPage ? .getStarted : .next)
-                .font(.headline)
-                .bold()
-                .frame(maxWidth: .infinity, minHeight: 50)
-        }
-        .buttonStyle(.borderedProminent)
-        .tint(.brandPrimary)
-        .padding(.horizontal, 20)
-        .padding(.bottom, 12)
     }
 }
 
