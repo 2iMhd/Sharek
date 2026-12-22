@@ -79,19 +79,19 @@
         }
       }
     },
-    "codeSentTo" : {
+    "codeSentTo %@" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أُرسل إلى"
+            "value" : "أُرسل إلى %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sent to"
+            "value" : "Sent to %@"
           }
         }
       }

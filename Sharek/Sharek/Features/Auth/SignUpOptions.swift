@@ -9,36 +9,41 @@ import SwiftUI
 
 struct SignUpOptions: View {
     var body: some View {
-        VStack(spacing: 0) {
-            Spacer()
+        NavigationStack {
+            VStack(spacing: 0) {
+                Spacer()
 
-            // TODO: HIGH - Set Sharek logo
-            Image(systemName: "xmark")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 80, height: 80)
-                .padding(.bottom, 80)
+                // TODO: HIGH - Set Sharek logo
+                Image(systemName: "xmark")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 80, height: 80)
+                    .padding(.bottom, 80)
 
-            welcomeTitle
+                welcomeTitle
 
-            Spacer()
+                Spacer()
 
-            // TODO: LOW - We need to add other options of Sign in
-            // Such as Sign in with Apple or Google account
-            PrimaryButton(title: .signUpWithEmail) {
-                print("DEBUG: Sign in Button is tapped")
+                // TODO: LOW - We need to add other options of Sign in
+                // Such as Sign in with Apple or Google account
+                NavigationLink(destination: {
+                    SignUpWithEmailScreen()
+                }, label: {
+                    Text(.signUpWithEmail)
+                        .PrimaryButtonStyle()
+                })
+                .padding(.bottom, 8)
+
+                // TODO: MED - Set a differenet colors in terms and privcy policy when we have them
+                Text(.signInTermsNotice)
+                    .font(.footnote)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.textSecondary)
+                    .padding(.bottom, 16)
             }
-            .padding(.bottom, 8)
-
-            // TODO: MED - Set a differenet colors in terms and privcy policy when we have them
-            Text(.signInTermsNotice)
-                .font(.footnote)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.textSecondary)
-                .padding(.bottom, 16)
+            .padding(.horizontal, 16)
+            .background(.backgroundPrimary)
         }
-        .padding(.horizontal, 16)
-        .background(.backgroundPrimary)
     }
 
     var welcomeTitle: some View {
